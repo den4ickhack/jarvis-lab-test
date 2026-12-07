@@ -3,4 +3,6 @@ from pricing import quote
 
 
 def booking_quote(listing_id: str, nights: int) -> dict:
-    return quote(nights, **LISTINGS[listing_id])
+    if listing_id not in LISTINGS:
+        raise ValueError('Unknown listing')
+    return quote(nights, **LISTINGS['studio'])
