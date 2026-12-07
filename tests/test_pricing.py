@@ -13,3 +13,10 @@ class PricingTests(unittest.TestCase):
     def test_negative_nights(self):
         with self.assertRaises(ValueError):
             booking_quote('loft', -1)
+
+    def test_loft_two_nights(self):
+        self.assertEqual(booking_quote('loft', 2), {'total': 5500, 'deposit': 3000})
+
+    def test_unknown_listing(self):
+        with self.assertRaises(ValueError):
+            booking_quote('missing', 2)
